@@ -74,3 +74,28 @@ body.print-design-presentation .board-actions,body.print-design-presentation #pr
 body.print-design-presentation .board-field input{border:0;padding:2px 0}
 body.print-design-presentation .selected-design-summary{break-inside:avoid}
 }
+
+/* Resource planning: compact expandable option buttons */
+.resource-options{margin-top:26px}
+.resource-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.resource-option{border:1px solid var(--line);border-radius:13px;background:#fffefa;overflow:hidden}
+.resource-option.primary-path{border-color:#b9c58d}
+.resource-option>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:66px;user-select:none}
+.resource-option>summary::-webkit-details-marker{display:none}
+.resource-option>summary:hover{background:#f8f6ef}
+.resource-option>summary:focus-visible{outline:3px solid #dce5b8;outline-offset:-3px}
+.option-number{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#eeeadd;color:#4d5635;font-weight:800}
+.primary-path .option-number{background:#e5ebd1}
+.option-summary{display:grid;gap:3px;min-width:0;flex:1}
+.option-summary strong{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark)}
+.option-summary>span{font:600 16px/1.25 Georgia,serif;color:var(--ink)}
+.option-chevron{width:10px;height:10px;border-right:2px solid #77715f;border-bottom:2px solid #77715f;transform:rotate(45deg);transition:transform .15s ease;margin:0 4px 5px}
+.resource-option[open]>.option-chevron,.resource-option[open]>summary .option-chevron{transform:rotate(225deg);margin-top:8px;margin-bottom:0}
+.resource-option-content{padding:0 16px 16px 62px}
+.resource-option-content .path-summary{font-size:13px;color:var(--muted);margin:0 0 12px}
+.resource-option-content .resource-block{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.resource-option-content .resource-block strong{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:5px}
+.resource-option-content .resource-block p{font-size:13px;line-height:1.5;margin:0}
+.resource-option-content .resource-note{font-size:11px;color:var(--muted);margin:12px 0 0}
+@media(max-width:560px){.resource-options{padding:17px}.resource-option>summary{padding:12px;min-height:62px}.resource-option-content{padding:0 12px 14px 58px}.option-summary>span{font-size:15px}}
+@media print{.resource-option:not([open])>.resource-option-content{display:none}}
