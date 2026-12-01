@@ -39,6 +39,25 @@
     <section class="panel"><span class="eyebrow">05 / WORK SEQUENCE</span><h2>Suggested task order</h2><ol id="sequence" class="sequence"></ol></section>
   </section>
   <section class="panel videos"><div class="section-head"><div><span class="eyebrow">06 / LEARN THE PROCESS</span><h2>Instructional video references</h2></div></div><p class="subtle">These open targeted video searches so you can compare multiple current demonstrations, including manufacturer and trade-school instruction. Review the creator, date, local code applicability and product system before following a video.</p><div id="videoLinks" class="video-grid"></div></section>
+  <section class="panel suppliers">
+    <div class="section-head"><div><span class="eyebrow">07 / LOCAL SOURCING</span><h2>Yuma supplier directory</h2></div><span class="subtle">Call to confirm stock, trade pricing, delivery and current hours.</span></div>
+    <div class="supplier-grid" id="supplierGrid"></div>
+  </section>
+  <section class="panel quote-panel">
+    <span class="eyebrow">08 / COMPARE REAL QUOTES</span><h2>Supplier price comparison</h2>
+    <p class="subtle">Enter prices you obtain directly. Keep the unit, product specification, quote date and delivery charge consistent. No live supplier pricing is represented here.</p>
+    <div class="quote-form">
+      <label class="field">Supplier<input id="qSupplier" placeholder="Supplier name"></label>
+      <label class="field">Material / exact product<input id="qProduct" placeholder="e.g. 1/2 in. drywall, 4 × 8 sheet"></label>
+      <label class="field">Quoted unit<input id="qUnit" placeholder="each, sheet, bag, sq ft"></label>
+      <label class="field">Unit price ($)<input id="qPrice" type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <label class="field">Delivery / fees ($)<input id="qFee" type="number" min="0" step="0.01" value="0"></label>
+      <label class="field">Quote date<input id="qDate" type="date"></label>
+    </div>
+    <div class="actions"><button class="button primary" id="addQuote">Add supplier quote</button><button class="button" id="exportQuotes">Export quote comparison CSV</button></div>
+    <div class="table-wrap" id="quoteTable"><p class="empty">No supplier quotes entered yet. Add quotes from calls, receipts or supplier websites.</p></div>
+    <p class="hint">Compare identical specifications and quantities. A lower unit price may not be the lowest delivered project cost.</p>
+  </section>
   <section class="panel notes"><span class="eyebrow">PROJECT NOTES</span><h2>Field verification</h2><textarea id="notes" rows="4" placeholder="Record existing conditions, measurements to verify, product model numbers, permit notes and contractor questions."></textarea><div class="actions"><button class="button" id="print">Print project worksheet</button><span class="subtle">This worksheet stays in this browser; no account or paid service is required.</span></div></section>
   <footer>© 2026 Salvador Alcantar. LUKE'S Design Studio. Estimates are preliminary planning aids, not construction documents, engineering advice, code determinations or contractor quotations.</footer>
 </main>
