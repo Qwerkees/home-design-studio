@@ -53,7 +53,7 @@
 .swatch-label{font-size:10px;font-weight:800;color:#5d594f;display:block}
 .board-fields{display:grid;gap:8px}
 .board-field{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;font-size:11px;color:var(--muted)}
-.board-field input{width:100%;min-width:0;border:1px solid #ded8ca;background:#fff;border-radius:7px;padding:7px 8px;font:12px/1.35 inherit;color:var(--ink)}
+.board-field input{width:100%;min-width:0;border:1px solid #ded8ca;background:#fff;border-radius:7px;padding:7px 8px;font-family:inherit;font-size:12px;line-height:1.35;color:var(--ink)}
 .board-field input:focus{outline:2px solid #dce5b8;border-color:var(--accent-dark)}
 .board-notes{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
 .board-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
@@ -64,6 +64,9 @@
 @media print{
 body.print-design-presentation .top,body.print-design-presentation .intro,body.print-design-presentation .controls,body.print-design-presentation .resource-options,body.print-design-presentation .results-grid,body.print-design-presentation .supplier-grid,body.print-design-presentation .quote-panel,body.print-design-presentation .notes,body.print-design-presentation footer{display:none!important}
 body.print-design-presentation .creative-workspace,body.print-design-presentation #materialBoards{display:block!important;box-shadow:none;border:0}
+body.print-design-presentation .creative-workspace .concept-output,body.print-design-presentation .creative-inputs .actions{display:none!important}
+body.print-design-presentation .creative-inputs .field input,body.print-design-presentation .creative-inputs .field select,body.print-design-presentation .creative-inputs textarea{border:0;background:transparent;padding:2px 0}
+body.print-design-presentation .creative-inputs .field{break-inside:avoid}
 body.print-design-presentation #materialBoardGrid{display:block}
 body.print-design-presentation .material-board-card:not(.is-selected){display:none}
 body.print-design-presentation .material-board-card{break-inside:avoid;border:1px solid #aaa}
