@@ -34,3 +34,40 @@
 @media(max-width:850px){.creative-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.resource-grid,.creative-pair{grid-template-columns:1fr}.studio-chip{white-space:normal}}
 @media print{.creative-workspace{break-inside:avoid}.design-preview button,.creative-inputs .actions{display:none}.resource-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Material boards and printable design presentation */
+.material-board-section{padding:clamp(18px,3vw,30px)}
+.board-legend{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin:-4px 0 16px}
+.legend-swatch{width:20px;height:14px;border-radius:4px;background:linear-gradient(135deg,#e8dfca 0 50%,#b6a487 50%);border:1px solid #d4cbb9}
+.material-board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.material-board-card{border:1px solid var(--line);border-radius:15px;background:#fffefa;padding:15px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.material-board-card.is-selected{border:2px solid #89994a;background:#fffef7;box-shadow:0 5px 18px rgba(74,86,36,.09)}
+.board-topline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.board-index{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--accent-dark);text-transform:uppercase}
+.board-selected-tag{font-size:10px;border-radius:999px;padding:4px 8px;background:#e7edcf;color:#465321;font-weight:800}
+.material-board-card h3{font:600 19px Georgia,serif;margin:0}
+.board-description{font-size:12px;color:var(--muted);margin:0;min-height:36px}
+.board-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.board-swatch{min-width:0}
+.swatch-color{height:48px;border-radius:8px;border:1px solid rgba(40,35,25,.12);margin-bottom:5px}
+.swatch-label{font-size:10px;font-weight:800;color:#5d594f;display:block}
+.board-fields{display:grid;gap:8px}
+.board-field{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+.board-field input{width:100%;min-width:0;border:1px solid #ded8ca;background:#fff;border-radius:7px;padding:7px 8px;font:12px/1.35 inherit;color:var(--ink)}
+.board-field input:focus{outline:2px solid #dce5b8;border-color:var(--accent-dark)}
+.board-notes{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.board-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.selected-design-summary{margin-top:15px;border:1px solid var(--line);border-radius:12px;background:#f8f5ed;padding:14px;font-size:13px;line-height:1.5}
+.selected-design-summary strong{color:var(--accent-dark)}
+@media(max-width:850px){.material-board-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.material-board-grid{grid-template-columns:1fr}.board-description{min-height:0}.material-board-section .section-head{align-items:stretch}}
+@media print{
+body.print-design-presentation .top,body.print-design-presentation .intro,body.print-design-presentation .controls,body.print-design-presentation .resource-options,body.print-design-presentation .results-grid,body.print-design-presentation .supplier-grid,body.print-design-presentation .quote-panel,body.print-design-presentation .notes,body.print-design-presentation footer{display:none!important}
+body.print-design-presentation .creative-workspace,body.print-design-presentation #materialBoards{display:block!important;box-shadow:none;border:0}
+body.print-design-presentation #materialBoardGrid{display:block}
+body.print-design-presentation .material-board-card:not(.is-selected){display:none}
+body.print-design-presentation .material-board-card{break-inside:avoid;border:1px solid #aaa}
+body.print-design-presentation .board-actions,body.print-design-presentation #printDesignPresentation{display:none!important}
+body.print-design-presentation .board-field input{border:0;padding:2px 0}
+body.print-design-presentation .selected-design-summary{break-inside:avoid}
+}
