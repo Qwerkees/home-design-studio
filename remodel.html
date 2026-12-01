@@ -19,6 +19,28 @@
     <div><span class="eyebrow">PROJECT WORKSPACE</span><h2>From measurements to a working checklist.</h2><p>Choose a type of work, enter dimensions, then review the material takeoff, tools, safety checks, work sequence and video references.</p></div>
     <div class="notice"><strong>Estimate status</strong><span>Planning estimate only. Verify field conditions, manufacturer instructions, local code and permit requirements before purchasing or starting work.</span></div>
   </section>
+
+  <section class="panel creative-workspace" id="creativeWorkspace">
+    <div class="section-head"><div><span class="eyebrow">DESIGN LAB / VISUAL CONCEPTS</span><h2>Creative Design Workspace</h2><p class="subtle">Build a design brief, prepare three visual directions, and use Samsung Galaxy AI Creative Studio or another image tool to create concept images.</p></div><span class="studio-chip">Local-first workspace</span></div>
+    <div class="creative-grid">
+      <div class="creative-inputs">
+        <label class="field">Project / room name<input id="designName" type="text" placeholder="e.g. Desert modern kitchen"></label>
+        <label class="field">Design brief<textarea id="designBrief" rows="4" placeholder="Describe the room, what must stay, what should change, preferred atmosphere, practical needs and budget level."></textarea></label>
+        <div class="creative-pair">
+          <label class="field">Design direction<select id="designStyle"><option>Warm modern</option><option>Southwest contemporary</option><option>Transitional</option><option>Minimal / Scandinavian</option><option>Industrial</option><option>Coastal</option><option>Traditional</option><option>Custom / mixed</option></select></label>
+          <label class="field">Budget approach<select id="designBudget"><option>Value-conscious</option><option>Balanced</option><option>Premium finish</option><option>Reuse / salvage first</option></select></label>
+        </div>
+        <label class="field">Reference photo or sketch<input id="designImage" type="file" accept="image/*"><span class="field-help">Image preview stays in this browser session. No automatic upload to Samsung or a server.</span></label>
+        <div id="designPreview" class="design-preview" hidden><img id="designPreviewImg" alt="Selected project reference"><button type="button" class="button quiet small" id="clearDesignImage">Remove image</button></div>
+        <div class="actions"><button class="button primary" type="button" id="buildDesignBrief">Create 3 design prompts</button><button class="button" type="button" id="clearDesignBrief">Clear brief</button></div>
+      </div>
+      <div class="concept-output"><div class="concept-heading"><span class="eyebrow">YOUR DESIGN DIRECTIONS</span><strong>Three concepts to explore</strong></div><div id="designConcepts" class="concept-list"><p class="empty">Enter a brief and select “Create 3 design prompts” to build three distinct directions.</p></div><p class="field-help">Copy a prompt into Samsung Creative Studio. If you generate an image there, return to this workspace and use the reference-image field to review it alongside your construction plan.</p></div>
+    </div>
+  </section>
+  <section class="panel resource-options" id="resourceOptions">
+    <div class="section-head"><div><span class="eyebrow">RESOURCE PLANNING / 3 APPROACHES</span><h2>Essential tools, techniques & alternatives</h2><p class="subtle">Compare a primary approach with two practical alternatives. Confirm compatibility, manufacturer instructions, site conditions and code before substituting materials or methods.</p></div></div>
+    <div id="resourceComparison" class="resource-grid"><p class="empty">Choose a work category to load its three resource approaches.</p></div>
+  </section>
   <section class="panel controls">
     <div class="section-head"><div><span class="eyebrow">01 / DEFINE THE TASK</span><h2>What are you remodeling?</h2></div><label class="field task-field">Work category<select id="task"></select></label></div>
     <div class="measure-grid">
@@ -61,6 +83,6 @@
   <section class="panel notes"><span class="eyebrow">PROJECT NOTES</span><h2>Field verification</h2><textarea id="notes" rows="4" placeholder="Record existing conditions, measurements to verify, product model numbers, permit notes and contractor questions."></textarea><div class="actions"><button class="button" id="print">Print project worksheet</button><span class="subtle">This worksheet stays in this browser; no account or paid service is required.</span></div></section>
   <footer>© 2026 Salvador Alcantar. LUKE'S Design Studio. Estimates are preliminary planning aids, not construction documents, engineering advice, code determinations or contractor quotations.</footer>
 </main>
-<script src="remodel.js" defer></script>
+<script src="remodel.js" defer></script>\n<script src="design-workspace.js" defer></script>
 </body>
 </html>
