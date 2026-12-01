@@ -27,7 +27,7 @@
       <label class="field">Wall / work height <span class="unit-label">(feet)</span><input id="height" type="number" min="0" step="0.1" value="8"></label>
       <label class="field">Waste allowance<select id="waste"><option value="0.05">5%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option><option value="0.20">20%</option></select></label>
       <label class="field">Slab / pour depth <span class="unit-label">(inches)</span><input id="depth" type="number" min="0" step="0.5" value="4"></label>
-      <label class="field">Optional material unit price <span class="unit-label">($ / unit)</span><input id="unitPrice" type="number" min="0" step="0.01" placeholder="Leave blank if unknown"></label>
+      <label class="field">Optional total material budget <span class="unit-label">($ total)</span><input id="unitPrice" type="number" min="0" step="0.01" placeholder="Enter your budget"></label>
     </div>
     <div class="actions"><button class="button primary" id="calculate">Calculate project quantities</button><button class="button" id="reset">Reset measurements</button></div>
     <p class="hint">Area-based calculations use the dimensions above. If a dimension does not apply to the selected task, the application will say so rather than invent a quantity.</p>
