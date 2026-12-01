@@ -101,3 +101,12 @@ space and request 3 design options back within 36 hours — no account.
 AI-generated detection are not yet machine-performed** — the gate is the
 self-declaration and every RFQ is flagged `review:"manual"` for the owner.
 Wiring a real scanner is a tracked follow-up.
+
+
+## Remodeling Center
+
+Open `/remodel` from the main studio to use the light-only Remodeling Center. It provides a task library for flooring, tile, painting, drywall, concrete, roofing, non-engineered partition framing, plumbing fixture planning, and electrical fixture planning. Each task includes a preliminary material worksheet, common tools and optional rental equipment, safety/compliance reminders, suggested work sequence, and targeted YouTube search links. Material takeoffs can be exported as CSV and the worksheet can be printed.
+
+**Calculation limits:** quantities are preliminary planning estimates based on user-entered dimensions and visible assumptions. Unit coverage, waste, framing layout, roof geometry, substrate conditions, local code, product instructions, and actual site conditions must be verified. No market prices are invented. The optional price field uses the user's entered figure and is only meaningful when its unit basis matches the calculation. Plumbing and electrical system sizing, structural design, permit determinations, and engineering calculations are intentionally excluded. Hazardous-material and licensed-trade warnings are included where relevant.
+
+The Remodeling Center is static and does not require a paid API, account, or new database. Project notes and checklist state are not uploaded or persisted to a cloud account.

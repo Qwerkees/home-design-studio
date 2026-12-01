@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plan remodeling work with material takeoffs, tool lists, safety checks, task sequences and instructional video references.">
+<title>Remodeling Center | LUKE'S Design Studio</title>
+<link rel="stylesheet" href="remodel.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div><a class="back" href="/">LUKE'S Design Studio</a><h1>Remodeling Center</h1><p>Plan the work before buying the materials.</p></div>
+    <a class="button quiet" href="/">Design Studio</a>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro panel">
+    <div><span class="eyebrow">PROJECT WORKSPACE</span><h2>From measurements to a working checklist.</h2><p>Choose a type of work, enter dimensions, then review the material takeoff, tools, safety checks, work sequence and video references.</p></div>
+    <div class="notice"><strong>Estimate status</strong><span>Planning estimate only. Verify field conditions, manufacturer instructions, local code and permit requirements before purchasing or starting work.</span></div>
+  </section>
+  <section class="panel controls">
+    <div class="section-head"><div><span class="eyebrow">01 / DEFINE THE TASK</span><h2>What are you remodeling?</h2></div><label class="field task-field">Work category<select id="task"></select></label></div>
+    <div class="measure-grid">
+      <label class="field">Length <span class="unit-label">(feet)</span><input id="length" type="number" min="0" step="0.1" value="12"></label>
+      <label class="field">Width <span class="unit-label">(feet)</span><input id="width" type="number" min="0" step="0.1" value="10"></label>
+      <label class="field">Wall / work height <span class="unit-label">(feet)</span><input id="height" type="number" min="0" step="0.1" value="8"></label>
+      <label class="field">Waste allowance<select id="waste"><option value="0.05">5%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option><option value="0.20">20%</option></select></label>
+      <label class="field">Slab / pour depth <span class="unit-label">(inches)</span><input id="depth" type="number" min="0" step="0.5" value="4"></label>
+      <label class="field">Optional total material budget <span class="unit-label">($ total)</span><input id="unitPrice" type="number" min="0" step="0.01" placeholder="Enter your budget"></label>
+    </div>
+    <div class="actions"><button class="button primary" id="calculate">Calculate project quantities</button><button class="button" id="reset">Reset measurements</button></div>
+    <p class="hint">Area-based calculations use the dimensions above. If a dimension does not apply to the selected task, the application will say so rather than invent a quantity.</p>
+  </section>
+  <section class="results-grid">
+    <section class="panel"><div class="section-head"><div><span class="eyebrow">02 / MATERIAL TAKEOFF</span><h2>Materials needed</h2></div><button class="button quiet small" id="download">Export CSV</button></div><div id="materials" class="table-wrap" aria-live="polite"></div><div class="cost-line" id="costLine"></div></section>
+    <section class="panel"><span class="eyebrow">03 / EQUIPMENT</span><h2>Tools and equipment</h2><p class="subtle">Separate required tools from optional or rental equipment.</p><div id="tools"></div></section>
+    <section class="panel"><span class="eyebrow">04 / SAFE WORK</span><h2>Safety and compliance</h2><div id="safety"></div></section>
+    <section class="panel"><span class="eyebrow">05 / WORK SEQUENCE</span><h2>Suggested task order</h2><ol id="sequence" class="sequence"></ol></section>
+  </section>
+  <section class="panel videos"><div class="section-head"><div><span class="eyebrow">06 / LEARN THE PROCESS</span><h2>Instructional video references</h2></div></div><p class="subtle">These open targeted video searches so you can compare multiple current demonstrations, including manufacturer and trade-school instruction. Review the creator, date, local code applicability and product system before following a video.</p><div id="videoLinks" class="video-grid"></div></section>
+  <section class="panel suppliers">
+    <div class="section-head"><div><span class="eyebrow">07 / LOCAL SOURCING</span><h2>Yuma supplier directory</h2></div><span class="subtle">Call to confirm stock, trade pricing, delivery and current hours.</span></div>
+    <div class="supplier-grid" id="supplierGrid"></div>
+  </section>
+  <section class="panel quote-panel">
+    <span class="eyebrow">08 / COMPARE REAL QUOTES</span><h2>Supplier price comparison</h2>
+    <p class="subtle">Enter prices you obtain directly. Keep the unit, product specification, quote date and delivery charge consistent. No live supplier pricing is represented here.</p>
+    <div class="quote-form">
+      <label class="field">Supplier<input id="qSupplier" placeholder="Supplier name"></label>
+      <label class="field">Material / exact product<input id="qProduct" placeholder="e.g. 1/2 in. drywall, 4 × 8 sheet"></label>
+      <label class="field">Quoted unit<input id="qUnit" placeholder="each, sheet, bag, sq ft"></label>
+      <label class="field">Unit price ($)<input id="qPrice" type="number" min="0" step="0.01" placeholder="0.00"></label>
+      <label class="field">Delivery / fees ($)<input id="qFee" type="number" min="0" step="0.01" value="0"></label>
+      <label class="field">Quote date<input id="qDate" type="date"></label>
+    </div>
+    <div class="actions"><button class="button primary" id="addQuote">Add supplier quote</button><button class="button" id="exportQuotes">Export quote comparison CSV</button></div>
+    <div class="table-wrap" id="quoteTable"><p class="empty">No supplier quotes entered yet. Add quotes from calls, receipts or supplier websites.</p></div>
+    <p class="hint">Compare identical specifications and quantities. A lower unit price may not be the lowest delivered project cost.</p>
+  </section>
+  <section class="panel notes"><span class="eyebrow">PROJECT NOTES</span><h2>Field verification</h2><textarea id="notes" rows="4" placeholder="Record existing conditions, measurements to verify, product model numbers, permit notes and contractor questions."></textarea><div class="actions"><button class="button" id="print">Print project worksheet</button><span class="subtle">This worksheet stays in this browser; no account or paid service is required.</span></div></section>
+  <footer>© 2026 Salvador Alcantar. LUKE'S Design Studio. Estimates are preliminary planning aids, not construction documents, engineering advice, code determinations or contractor quotations.</footer>
+</main>
+<script src="remodel.js" defer></script>
+</body>
+</html>
