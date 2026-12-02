@@ -20,14 +20,20 @@
     <div class="notice"><strong>Estimate status</strong><span>Planning estimate only. Verify field conditions, manufacturer instructions, local code and permit requirements before purchasing or starting work.</span></div>
   </section>
 
-  <section class="panel remodel-search" aria-labelledby="remodelSearchTitle">
-    <div class="section-head"><div><span class="eyebrow">FIND MORE / SEARCH</span><h2 id="remodelSearchTitle">Search materials, tools & services</h2><p class="subtle">Search this app's work categories, materials, tools, techniques, safety notes, suppliers and video topics. If it is not listed, search beyond the app.</p></div></div>
-    <div class="remodel-search-row"><label class="field" for="remodelSearch">What are you looking for?<input id="remodelSearch" type="search" autocomplete="off" placeholder="e.g. tile saw, waterproof membrane, drywall lift, insulation..."></label><button class="button quiet" type="button" id="clearRemodelSearch">Clear</button></div>
-    <div id="remodelSearchResults" class="remodel-search-results" aria-live="polite"><p class="empty">Start typing to search the remodeling library.</p></div>
-  </section>
-
-  <section class="panel creative-workspace" id="creativeWorkspace">
-    <div class="section-head"><div><span class="eyebrow">DESIGN LAB / VISUAL CONCEPTS</span><h2>Creative Design Workspace</h2><p class="subtle">Build a design brief, prepare three visual directions, and use Samsung Galaxy AI Creative Studio or another image tool to create concept images.</p></div><span class="studio-chip">Local-first workspace</span></div>
+  <section class="panel controls">
+    <div class="section-head"><div><span class="eyebrow">01 / DEFINE THE TASK</span><h2>What are you remodeling?</h2></div><label class="field task-field">Work category<select id="task"></select></label></div>
+    <div class="measure-grid">
+      <label class="field">Length <span class="unit-label">(feet)</span><input id="length" type="number" min="0" step="0.1" value="12"></label>
+      <label class="field">Width <span class="unit-label">(feet)</span><input id="width" type="number" min="0" step="0.1" value="10"></label>
+      <label class="field">Wall / work height <span class="unit-label">(feet)</span><input id="height" type="number" min="0" step="0.1" value="8"></label>
+      <label class="field">Waste allowance<select id="waste"><option value="0.05">5%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option><option value="0.20">20%</option></select></label>
+      <label class="field">Slab / pour depth <span class="unit-label">(inches)</span><input id="depth" type="number" min="0" step="0.5" value="4"></label>
+      <label class="field">Optional total material budget <span class="unit-label">($ total)</span><input id="unitPrice" type="number" min="0" step="0.01" placeholder="Enter your budget"></label>
+    </div>
+    <div class="actions"><button class="button primary" id="calculate">Calculate project quantities</button><button class="button" id="reset">Reset measurements</button></div>
+    <p class="hint">Area-based calculations use the dimensions above. If a dimension does not apply to the selected task, the application will say so rather than invent a quantity.</p>
+  </section>  <section class="panel creative-workspace" id="creativeWorkspace">
+    <div class="section-head"><div><span class="eyebrow">02 / PROJECT WORKSPACE</span><h2>Project Workspace</h2><p class="subtle">Build a design brief, prepare three visual directions, and use Samsung Galaxy AI Creative Studio or another image tool to create concept images.</p></div><span class="studio-chip">Local-first workspace</span></div>
     <div class="creative-grid">
       <div class="creative-inputs">
         <label class="field">Project / room name<input id="designName" type="text" placeholder="e.g. Desert modern kitchen"></label>
@@ -51,19 +57,13 @@
     <div class="selected-design-summary" id="selectedDesignSummary" aria-live="polite">Choose a design direction to prepare its finish schedule.</div>
   </section>
 
-  <section class="panel controls">
-    <div class="section-head"><div><span class="eyebrow">01 / DEFINE THE TASK</span><h2>What are you remodeling?</h2></div><label class="field task-field">Work category<select id="task"></select></label></div>
-    <div class="measure-grid">
-      <label class="field">Length <span class="unit-label">(feet)</span><input id="length" type="number" min="0" step="0.1" value="12"></label>
-      <label class="field">Width <span class="unit-label">(feet)</span><input id="width" type="number" min="0" step="0.1" value="10"></label>
-      <label class="field">Wall / work height <span class="unit-label">(feet)</span><input id="height" type="number" min="0" step="0.1" value="8"></label>
-      <label class="field">Waste allowance<select id="waste"><option value="0.05">5%</option><option value="0.10" selected>10%</option><option value="0.15">15%</option><option value="0.20">20%</option></select></label>
-      <label class="field">Slab / pour depth <span class="unit-label">(inches)</span><input id="depth" type="number" min="0" step="0.5" value="4"></label>
-      <label class="field">Optional total material budget <span class="unit-label">($ total)</span><input id="unitPrice" type="number" min="0" step="0.01" placeholder="Enter your budget"></label>
-    </div>
-    <div class="actions"><button class="button primary" id="calculate">Calculate project quantities</button><button class="button" id="reset">Reset measurements</button></div>
-    <p class="hint">Area-based calculations use the dimensions above. If a dimension does not apply to the selected task, the application will say so rather than invent a quantity.</p>
+  <section class="panel remodel-search" aria-labelledby="remodelSearchTitle">
+    <div class="section-head"><div><span class="eyebrow">FIND MORE / SEARCH</span><h2 id="remodelSearchTitle">Search materials, tools & services</h2><p class="subtle">Search this app's work categories, materials, tools, techniques, safety notes, suppliers and video topics. If it is not listed, search beyond the app.</p></div></div>
+    <div class="remodel-search-row"><label class="field" for="remodelSearch">What are you looking for?<input id="remodelSearch" type="search" autocomplete="off" placeholder="e.g. tile saw, waterproof membrane, drywall lift, insulation..."></label><button class="button quiet" type="button" id="clearRemodelSearch">Clear</button></div>
+    <div id="remodelSearchResults" class="remodel-search-results" aria-live="polite"><p class="empty">Start typing to search the remodeling library.</p></div>
   </section>
+
+
   <section class="results-grid">
     <section class="panel"><div class="section-head"><div><span class="eyebrow">02 / MATERIAL TAKEOFF</span><h2>Materials needed</h2></div><button class="button quiet small" id="download">Export CSV</button></div><div id="materials" class="table-wrap" aria-live="polite"></div><div class="cost-line" id="costLine"></div></section>
     <section class="panel"><span class="eyebrow">03 / EQUIPMENT</span><h2>Tools and equipment</h2><p class="subtle">Separate required tools from optional or rental equipment.</p><div id="tools"></div></section>
