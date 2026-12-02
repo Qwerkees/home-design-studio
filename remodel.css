@@ -111,3 +111,28 @@ body.print-design-presentation .selected-design-summary{break-inside:avoid}
 .search-more{grid-column:1/-1;font-size:13px;color:var(--muted);padding:6px 2px}
 .search-more a{color:var(--accent-dark);font-weight:700}
 @media(max-width:620px){.remodel-search-row{align-items:stretch;flex-direction:column}.remodel-search-results{grid-template-columns:1fr}.remodel-search-row .button{align-self:flex-start}}
+
+
+/* Low-stimulation Project Workspace accordion */
+.workspace-accordion{padding:0;overflow:hidden}
+.workspace-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px}
+.workspace-summary::-webkit-details-marker,.workspace-step>summary::-webkit-details-marker{display:none}
+.workspace-summary:focus-visible,.workspace-step>summary:focus-visible{outline:3px solid #dce5b8;outline-offset:-3px}
+.workspace-summary h2{margin:5px 0 3px}
+.workspace-summary p{margin:0;font-size:13px}
+.workspace-toggle{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--accent-dark);font-size:12px;font-weight:700;background:#f8f6ef}
+.workspace-accordion[open] .workspace-toggle{background:#eeeadd}
+.workspace-accordion[open] .workspace-toggle::after{content:""}
+.workspace-body{border-top:1px solid var(--line);padding:16px 24px 22px;display:grid;gap:10px}
+.workspace-step{border:1px solid var(--line);border-radius:12px;background:#fffefa;overflow:hidden}
+.workspace-step>summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;color:#514d43;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.workspace-step>summary::after{content:"+";font-size:20px;font-weight:400;color:var(--accent-dark);line-height:1}
+.workspace-step[open]>summary::after{content:"−"}
+.workspace-step>summary:hover{background:#faf8f2}
+.workspace-step-content{padding:0 16px 16px;display:grid;gap:12px}
+.workspace-step .concept-heading{margin:0}
+.workspace-step .concept-output{background:transparent}
+.workspace-step.concept-output{background:#fbf9f3}
+.workspace-step.concept-output .workspace-step-content{padding-top:2px}
+@media(max-width:560px){.workspace-summary{padding:18px;align-items:flex-start}.workspace-body{padding:13px 14px 17px}.workspace-toggle{font-size:11px;padding:7px 10px;white-space:nowrap}}
+@media print{.workspace-accordion{display:block}.workspace-body{display:block}.workspace-step:not([open]) .workspace-step-content{display:none}}
