@@ -20,6 +20,51 @@
     <div class="notice"><strong>Estimate status</strong><span>Planning estimate only. Verify field conditions, manufacturer instructions, local code and permit requirements before purchasing or starting work.</span></div>
   </section>
 
+  <section class="panel maintenance-hub" id="maintenanceHub">
+    <div class="section-head"><div><span class="eyebrow">DAILY PROPERTY CARE</span><h2>Maintenance routines & ready-to-work tools</h2><p class="subtle">Start with upkeep, quick inspections and the equipment needed for routine work. Open only the checklist you need.</p></div></div>
+    <div class="maintenance-grid">
+      <details class="maintenance-group">
+        <summary><span><strong>Daily checks</strong><small>Quick visual checks and housekeeping</small></span></summary>
+        <div class="maintenance-content"><ul class="checklist">
+          <li><label><input type="checkbox"><span>Check for active water leaks under sinks, around toilets and near water heaters</span></label></li>
+          <li><label><input type="checkbox"><span>Look for unusual odors, visible moisture or new stains</span></label></li>
+          <li><label><input type="checkbox"><span>Keep walkways, exits and work areas clear</span></label></li>
+          <li><label><input type="checkbox"><span>Check that exterior doors and gates close and latch properly</span></label></li>
+          <li><label><input type="checkbox"><span>After use, clean tools and return them to safe storage</span></label></li>
+        </ul></div>
+      </details>
+      <details class="maintenance-group">
+        <summary><span><strong>Weekly checks</strong><small>Preventive upkeep and basic function</small></span></summary>
+        <div class="maintenance-content"><ul class="checklist">
+          <li><label><input type="checkbox"><span>Inspect visible HVAC filters and replace only when due and compatible</span></label></li>
+          <li><label><input type="checkbox"><span>Check drains, faucets and exposed plumbing for slow flow or drips</span></label></li>
+          <li><label><input type="checkbox"><span>Inspect exterior areas for debris, irrigation leaks and trip hazards</span></label></li>
+          <li><label><input type="checkbox"><span>Test GFCI devices using their test/reset buttons as directed by the manufacturer</span></label></li>
+          <li><label><input type="checkbox"><span>Review consumables and replenish basic maintenance supplies</span></label></li>
+        </ul></div>
+      </details>
+      <details class="maintenance-group">
+        <summary><span><strong>Monthly / scheduled checks</strong><small>Safety devices and planned servicing</small></span></summary>
+        <div class="maintenance-content"><ul class="checklist">
+          <li><label><input type="checkbox"><span>Test smoke and carbon-monoxide alarms using manufacturer instructions</span></label></li>
+          <li><label><input type="checkbox"><span>Inspect fire extinguishers for access, pressure indication and visible damage</span></label></li>
+          <li><label><input type="checkbox"><span>Inspect caulking, grout and weather seals for deterioration</span></label></li>
+          <li><label><input type="checkbox"><span>Check water-heater area, visible connections and drain pan for signs of leakage</span></label></li>
+          <li><label><input type="checkbox"><span>Schedule professional servicing for systems at their manufacturer-recommended intervals</span></label></li>
+        </ul></div>
+      </details>
+      <details class="maintenance-group">
+        <summary><span><strong>Routine tool kit</strong><small>Common tools for basic maintenance</small></span></summary>
+        <div class="maintenance-content tool-kit-grid">
+          <div><b>Inspection & measuring</b><ul><li>Flashlight or headlamp</li><li>Tape measure</li><li>Non-contact thermometer</li><li>Inspection mirror</li><li>Moisture meter (when appropriate)</li></ul></div>
+          <div><b>Hand tools</b><ul><li>Screwdriver set and nut drivers</li><li>Adjustable wrench and pliers</li><li>Utility knife and putty knife</li><li>Hex-key set</li><li>Small level</li></ul></div>
+          <div><b>Cleaning & protection</b><ul><li>Gloves and safety glasses</li><li>Dust mask / respirator suited to the task</li><li>Cleaning cloths and bucket</li><li>Wet/dry vacuum where appropriate</li><li>Step ladder rated for the task</li></ul></div>
+        </div>
+        <p class="hint">This is a general starter kit, not authorization to perform electrical, gas, structural, refrigerant or other licensed work. Use task-specific PPE and qualified trades where required.</p>
+      </details>
+    </div>
+  </section>
+
   <section class="panel controls">
     <div class="section-head"><div><span class="eyebrow">01 / DEFINE THE TASK</span><h2>What are you remodeling?</h2></div><label class="field task-field">Work category<select id="task"></select></label></div>
     <div class="measure-grid">
@@ -34,12 +79,7 @@
     <p class="hint">Area-based calculations use the dimensions above. If a dimension does not apply to the selected task, the application will say so rather than invent a quantity.</p>
   </section>
 
-  <section class="panel material-board-section" id="materialBoards">
-    <div class="section-head"><div><span class="eyebrow">DESIGN LAB / FINISH SELECTION</span><h2>Material boards & design comparison</h2><p class="subtle">Compare three coordinated finish directions, edit the selections, then choose one for a printable project presentation.</p></div><button class="button primary" type="button" id="printDesignPresentation">Print selected design presentation</button></div>
-    <div class="board-legend"><span class="legend-swatch"></span>Illustrative color/finish reference only. Not a product sample, exact SKU, verified availability or installed appearance.</div>
-    <div id="materialBoardGrid" class="material-board-grid"><p class="empty">Loading material boards…</p></div>
-    <div class="selected-design-summary" id="selectedDesignSummary" aria-live="polite">Choose a design direction to prepare its finish schedule.</div>
-  </section>
+
 
   <section class="panel remodel-search" aria-labelledby="remodelSearchTitle">
     <div class="section-head"><div><span class="eyebrow">FIND MORE / SEARCH</span><h2 id="remodelSearchTitle">Search materials, tools & services</h2><p class="subtle">Search this app's work categories, materials, tools, techniques, safety notes, suppliers and video topics. If it is not listed, search beyond the app.</p></div></div>
@@ -78,6 +118,12 @@
   <section class="panel resource-options" id="resourceOptions">
     <div class="section-head"><div><span class="eyebrow">RESOURCE PLANNING / 3 APPROACHES</span><h2>Essential tools, techniques & alternatives</h2><p class="subtle">Compare a primary approach with two practical alternatives. Confirm compatibility, manufacturer instructions, site conditions and code before substituting materials or methods.</p></div></div>
     <div id="resourceComparison" class="resource-grid"><p class="empty">Choose a work category to load its three resource approaches.</p></div>
+  </section>
+  <section class="panel material-board-section" id="materialBoards">
+    <div class="section-head"><div><span class="eyebrow">DESIGN LAB / FINISH SELECTION</span><h2>Material boards & design comparison</h2><p class="subtle">Compare three coordinated finish directions, edit the selections, then choose one for a printable project presentation.</p></div><button class="button primary" type="button" id="printDesignPresentation">Print selected design presentation</button></div>
+    <div class="board-legend"><span class="legend-swatch"></span>Illustrative color/finish reference only. Not a product sample, exact SKU, verified availability or installed appearance.</div>
+    <div id="materialBoardGrid" class="material-board-grid"><p class="empty">Loading material boards…</p></div>
+    <div class="selected-design-summary" id="selectedDesignSummary" aria-live="polite">Choose a design direction to prepare its finish schedule.</div>
   </section>
   <details class="panel creative-workspace workspace-accordion" id="creativeWorkspace">
     <summary class="workspace-summary">
