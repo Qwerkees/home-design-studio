@@ -80,22 +80,46 @@
     <div id="resourceComparison" class="resource-grid"><p class="empty">Choose a work category to load its three resource approaches.</p></div>
   </section>
   <details class="panel creative-workspace workspace-accordion" id="creativeWorkspace">
-    <summary class="workspace-summary"><div><span class="eyebrow">02 / PROJECT WORKSPACE</span><h2>Project Workspace</h2><p class="subtle">Optional design tools. Open only the part you need.</p></div><span class="workspace-toggle">Open workspace</span></summary>
-    <div class="creative-grid">
-      <div class="creative-inputs">\n        <details class="workspace-step"><summary>Project name and brief</summary><div class="workspace-step-content">
-        <label class="field">Project / room name<input id="designName" type="text" placeholder="e.g. Desert modern kitchen"></label>
-        <label class="field">Design brief<textarea id="designBrief" rows="4" placeholder="Describe the room, what must stay, what should change, preferred atmosphere, practical needs and budget level."></textarea></label>
-        </div>\n        <details class="workspace-step"><summary>Design direction and budget</summary><div class="workspace-step-content">\n        <div class="creative-pair">
-          <label class="field">Design direction<select id="designStyle"><option>Warm modern</option><option>Southwest contemporary</option><option>Transitional</option><option>Minimal / Scandinavian</option><option>Industrial</option><option>Coastal</option><option>Traditional</option><option>Custom / mixed</option></select></label>
-          <label class="field">Budget approach<select id="designBudget"><option>Value-conscious</option><option>Balanced</option><option>Premium finish</option><option>Reuse / salvage first</option></select></label>
+    <summary class="workspace-summary">
+      <div><span class="eyebrow">02 / PROJECT WORKSPACE</span><h2>Project Workspace</h2><p class="subtle">Optional design tools. Open only the part you need.</p></div>
+      <span class="workspace-toggle">Open workspace</span>
+    </summary>
+    <div class="workspace-body">
+      <details class="workspace-step">
+        <summary>Project name and design brief</summary>
+        <div class="workspace-step-content">
+          <label class="field">Project / room name<input id="designName" type="text" placeholder="e.g. Desert modern kitchen"></label>
+          <label class="field">Design brief<textarea id="designBrief" rows="4" placeholder="Describe the room, what must stay, what should change, preferred atmosphere, practical needs and budget level."></textarea></label>
         </div>
-        <label class="field">Reference photo or sketch<input id="designImage" type="file" accept="image/*"><span class="field-help">Image preview stays in this browser session. No automatic upload to Samsung or a server.</span></label>
-        <div id="designPreview" class="design-preview" hidden><img id="designPreviewImg" alt="Selected project reference"><button type="button" class="button quiet small" id="clearDesignImage">Remove image</button></div>
-        </div></details>\n        <div class="actions"><button class="button primary" type="button" id="buildDesignBrief">Create 3 design prompts</button><button class="button" type="button" id="clearDesignBrief">Clear brief</button></div>
-      </div>
-      <details class="concept-output workspace-step"><summary>Design directions and prompts</summary><div class="workspace-step-content"><div class="concept-heading"><span class="eyebrow">YOUR DESIGN DIRECTIONS</span><strong>Three concepts to explore</strong></div><div id="designConcepts" class="concept-list"><p class="empty">Enter a brief and select “Create 3 design prompts” to build three distinct directions.</p></div><p class="field-help">Copy a prompt into Samsung Creative Studio. If you generate an image there, return to this workspace and use the reference-image field to review it alongside your construction plan.</p></div></details>
+      </details>
+      <details class="workspace-step">
+        <summary>Design direction and budget</summary>
+        <div class="workspace-step-content">
+          <div class="creative-pair">
+            <label class="field">Design direction<select id="designStyle"><option>Warm modern</option><option>Southwest contemporary</option><option>Transitional</option><option>Minimal / Scandinavian</option><option>Industrial</option><option>Coastal</option><option>Traditional</option><option>Custom / mixed</option></select></label>
+            <label class="field">Budget approach<select id="designBudget"><option>Value-conscious</option><option>Balanced</option><option>Premium finish</option><option>Reuse / salvage first</option></select></label>
+          </div>
+        </div>
+      </details>
+      <details class="workspace-step">
+        <summary>Reference photo or sketch</summary>
+        <div class="workspace-step-content">
+          <label class="field">Choose a reference image<input id="designImage" type="file" accept="image/*"><span class="field-help">Image preview stays in this browser session. No automatic upload to Samsung or a server.</span></label>
+          <div id="designPreview" class="design-preview" hidden><img id="designPreviewImg" alt="Selected project reference"><button type="button" class="button quiet small" id="clearDesignImage">Remove image</button></div>
+        </div>
+      </details>
+      <div class="actions"><button class="button primary" type="button" id="buildDesignBrief">Create 3 design prompts</button><button class="button" type="button" id="clearDesignBrief">Clear brief</button></div>
+      <details class="workspace-step concept-output">
+        <summary>Design directions and prompts</summary>
+        <div class="workspace-step-content">
+          <div class="concept-heading"><span class="eyebrow">YOUR DESIGN DIRECTIONS</span><strong>Three concepts to explore</strong></div>
+          <div id="designConcepts" class="concept-list"><p class="empty">Enter a brief and select “Create 3 design prompts” to build three distinct directions.</p></div>
+          <p class="field-help">Copy a prompt into Samsung Creative Studio. If you generate an image there, return to this workspace and use the reference-image field to review it alongside your construction plan.</p>
+        </div>
+      </details>
     </div>
-  </details>\n  <footer>© 2026 Salvador Alcantar. LUKE'S Design Studio. Estimates are preliminary planning aids, not construction documents, engineering advice, code determinations or contractor quotations.</footer>
+  </details>
+  <footer>© 2026 Salvador Alcantar. LUKE'S Design Studio. Estimates are preliminary planning aids, not construction documents, engineering advice, code determinations or contractor quotations.</footer>
 </main>
 <script src="remodel.js" defer></script>
 <script src="design-workspace.js" defer></script>
