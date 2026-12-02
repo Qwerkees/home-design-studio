@@ -70,7 +70,7 @@ function buildSearchIndex(){
 function renderRemodelSearch(){
  const input=$("remodelSearch"),host=$("remodelSearchResults"),q=input.value.trim().toLowerCase();
  if(!q){host.innerHTML='<p class="empty">Start typing to search the remodeling library.</p>';return}
- const terms=q.split(/\\s+/).filter(Boolean),items=window.remodelSearchIndex||[];
+ const terms=q.split(/\s+/).filter(Boolean),items=window.remodelSearchIndex||[];
  const matches=items.filter(x=>{const hay=(x.type+" "+x.title+" "+x.detail+" "+x.category).toLowerCase();return terms.every(term=>hay.includes(term))}).slice(0,12);
  const external='https://www.google.com/search?q='+encodeURIComponent(q+" remodeling materials tools suppliers");
  host.innerHTML=(matches.length?matches.map(x=>'<article class="search-result"><small>'+esc(x.type)+' · '+esc(x.category)+'</small><strong>'+esc(x.title)+'</strong><p>'+esc(x.detail)+'</p></article>').join(""):'<p class="empty">No exact match in the built-in remodeling library. Search beyond the listed categories and suppliers below.</p>')+'<div class="search-more">'+(matches.length?'Looking for additional products, services or methods? ':'Not in the built-in list? ')+'<a href="'+external+'" target="_blank" rel="noopener noreferrer">Search the wider web for “'+esc(q)+'”</a></div>';
